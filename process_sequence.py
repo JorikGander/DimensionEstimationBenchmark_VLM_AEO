@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import argparse
 import json
 import shutil
+import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -11,9 +13,12 @@ import pandas as pd
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent
+SEQUENCES_ROOT = PROJECT_ROOT / "sequences"
 STREAM_ID = "214-1"
 TIMESTAMP_SOURCE = "auto"
-MAX_POSE_TIME_DIFFERENCE_S = 0.01
+FRAME_SAMPLE_RATE_FPS = 5
+MAX_ANNOTATION_TIME_DIFFERENCE_S = 0.05
+MAX_POSE_TIME_DIFFERENCE_S = 0.05
 DELETE_EMPTY_FRAME_IMAGES = True
 
 
@@ -55,7 +60,7 @@ def ask_yes_no(question: str, default: bool = False) -> bool:
 
 
 def make_paths(sequence_num: int) -> SequencePaths:
-    sequence_folder = PROJECT_ROOT / f"sequence_{sequence_num}"
+    sequence_folder = SEQUENCES_ROOT / f"sequence_{sequence_num}"
     raw_data_folder = sequence_folder / "raw_data"
     return SequencePaths(
         sequence_num=sequence_num,
@@ -124,13 +129,29 @@ def prepare_output_choices(paths: SequencePaths) -> dict[str, bool]:
     return replace
 
 
-def extract_frames_1fps(video_path: Path, output_folder: Path) -> list[dict[str, Any]]:
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Process AEO sequence data into frames.json and objects.json.")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--sequence", type=int, help="Sequence number to process.")
+    group.add_argument("--all", action="store_true", help="Process every sequence folder under sequences/.")
+    parser.add_argument(
+        "--replace-existing",
+        action="store_true",
+        help="Replace existing frame images, frames.json, and objects.json without prompting.",
+    )
+    return parser.parse_args()
+
+
+def extract_frames(video_path: Path, output_folder: Path) -> list[dict[str, Any]]:
     try:
         import cv2
     except ImportError as exc:
-        raise ImportError(
-            "OpenCV is required to extract frames. Install it with: pip install opencv-python"
-        ) from exc
+        ffmpeg_path = shutil.which("ffmpeg")
+        if ffmpeg_path is None:
+            raise ImportError(
+                "OpenCV or ffmpeg is required to extract frames."
+            ) from exc
+        return extract_frames_with_ffmpeg(video_path, output_folder, ffmpeg_path)
 
     if output_folder.exists():
         shutil.rmtree(output_folder)
@@ -149,18 +170,19 @@ def extract_frames_1fps(video_path: Path, output_folder: Path) -> list[dict[str,
 
     duration_s = total_frame_count / fps
     extracted_frames = []
-    second = 0
+    sample_interval_s = 1 / FRAME_SAMPLE_RATE_FPS
+    timestamp_s = 0.0
     frame_index = 1
 
-    while second <= duration_s:
-        target_frame_number = round(second * fps)
+    while timestamp_s <= duration_s:
+        target_frame_number = round(timestamp_s * fps)
         if target_frame_number >= total_frame_count:
             break
 
         video.set(cv2.CAP_PROP_POS_FRAMES, target_frame_number)
         success, frame = video.read()
         if not success:
-            second += 1
+            timestamp_s += sample_interval_s
             continue
 
         file_name = f"frame_{frame_index:06d}.jpg"
@@ -169,15 +191,51 @@ def extract_frames_1fps(video_path: Path, output_folder: Path) -> list[dict[str,
             {
                 "frame_index": frame_index,
                 "file_name": file_name,
-                "relative_timestamp_s": float(second),
+                "relative_timestamp_s": float(timestamp_s),
             }
         )
 
         frame_index += 1
-        second += 1
+        timestamp_s += sample_interval_s
 
     video.release()
     return extracted_frames
+
+
+def extract_frames_with_ffmpeg(
+    video_path: Path, output_folder: Path, ffmpeg_path: str
+) -> list[dict[str, Any]]:
+    if output_folder.exists():
+        shutil.rmtree(output_folder)
+    output_folder.mkdir(parents=True, exist_ok=True)
+
+    output_pattern = output_folder / "frame_%06d.jpg"
+    command = [
+        ffmpeg_path,
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        str(video_path),
+        "-vf",
+        f"fps={FRAME_SAMPLE_RATE_FPS}",
+        str(output_pattern),
+    ]
+    subprocess.run(command, check=True)
+
+    frame_paths = sorted(output_folder.glob("frame_*.jpg"))
+    if not frame_paths:
+        raise RuntimeError(f"No frames were extracted from {video_path}")
+
+    return [
+        {
+            "frame_index": frame_index,
+            "file_name": frame_path.name,
+            "relative_timestamp_s": (frame_index - 1) / FRAME_SAMPLE_RATE_FPS,
+        }
+        for frame_index, frame_path in enumerate(frame_paths, start=1)
+    ]
 
 
 def infer_existing_frames(frames_folder: Path) -> list[dict[str, Any]]:
@@ -201,7 +259,7 @@ def infer_existing_frames(frames_folder: Path) -> list[dict[str, Any]]:
 
 def get_extracted_frames(paths: SequencePaths, replace_frames_folder: bool) -> list[dict[str, Any]]:
     if replace_frames_folder or not paths.frames_folder.exists():
-        return extract_frames_1fps(paths.video, paths.frames_folder)
+        return extract_frames(paths.video, paths.frames_folder)
     return infer_existing_frames(paths.frames_folder)
 
 
@@ -223,18 +281,28 @@ def build_frame_visibility(
         .apply(lambda values: sorted(values.astype(int).unique().tolist()))
         .to_dict()
     )
+    annotation_timestamps = np.array(sorted(objects_by_timestamp), dtype=np.int64)
+    max_annotation_difference_ns = int(MAX_ANNOTATION_TIME_DIFFERENCE_S * 1_000_000_000)
 
     frames_output = []
     for frame in extracted_frames:
         relative_timestamp_s = float(frame["relative_timestamp_s"])
         timestamp_ns = int(first_timestamp_ns + round(relative_timestamp_s * 1_000_000_000))
+        annotation_timestamp_ns, annotation_time_difference_ns = find_nearest_timestamp(
+            timestamp_ns, annotation_timestamps
+        )
+        visible_objects = []
+        if annotation_time_difference_ns <= max_annotation_difference_ns:
+            visible_objects = objects_by_timestamp[annotation_timestamp_ns]
         frames_output.append(
             {
                 "frame_index": int(frame["frame_index"]),
                 "file_name": frame["file_name"],
                 "relative_timestamp_s": relative_timestamp_s,
                 "timestamp_ns": timestamp_ns,
-                "visible_objects": objects_by_timestamp.get(timestamp_ns, []),
+                "annotation_timestamp_ns": annotation_timestamp_ns,
+                "annotation_time_difference_s": annotation_time_difference_ns / 1_000_000_000,
+                "visible_objects": visible_objects,
             }
         )
 
@@ -243,8 +311,25 @@ def build_frame_visibility(
         "stream_id": stream_id,
         "first_annotation_timestamp_ns": first_timestamp_ns,
         "last_annotation_timestamp_ns": last_timestamp_ns,
+        "annotation_matching_threshold_s": MAX_ANNOTATION_TIME_DIFFERENCE_S,
         "frames": frames_output,
     }
+
+
+def find_nearest_timestamp(target_timestamp_ns: int, timestamps: np.ndarray) -> tuple[int, int]:
+    insertion_index = int(np.searchsorted(timestamps, target_timestamp_ns))
+    candidate_indices = []
+    if insertion_index < len(timestamps):
+        candidate_indices.append(insertion_index)
+    if insertion_index > 0:
+        candidate_indices.append(insertion_index - 1)
+
+    nearest_index = min(
+        candidate_indices,
+        key=lambda index: abs(int(timestamps[index]) - target_timestamp_ns),
+    )
+    nearest_timestamp_ns = int(timestamps[nearest_index])
+    return nearest_timestamp_ns, abs(nearest_timestamp_ns - target_timestamp_ns)
 
 
 def build_object_metadata(
@@ -353,6 +438,8 @@ def clean_frames(
     if non_integer_object_ids:
         raise ValueError(f"Found {non_integer_object_ids} non-integer visible object ID(s).")
 
+    renumbered_files = renumber_cleaned_frame_files(cleaned_frames, frames_folder)
+
     cleaned_frames_json = dict(frames_json)
     cleaned_frames_json["frames"] = cleaned_frames
     cleaned_frames_json["cleaning"] = {
@@ -361,6 +448,7 @@ def clean_frames(
         "cleaned_frame_count": len(cleaned_frames),
         "empty_frame_images_deleted": DELETE_EMPTY_FRAME_IMAGES,
         "empty_frame_image_files_deleted": deleted_files,
+        "remaining_frame_files_renumbered": renumbered_files,
     }
 
     report = {
@@ -370,8 +458,37 @@ def clean_frames(
         "missing_frame_files_before_cleaning": len(missing_frame_files),
         "visible_object_ids_missing_in_objects_json": len(missing_object_ids),
         "frames_with_unsorted_or_duplicate_visible_objects": unsorted_or_duplicate_frames,
+        "remaining_frame_files_renumbered": renumbered_files,
     }
     return cleaned_frames_json, report
+
+
+def renumber_cleaned_frame_files(frames: list[dict[str, Any]], frames_folder: Path) -> int:
+    temp_paths = []
+    changed_files = 0
+
+    for new_index, frame in enumerate(frames, start=1):
+        source_path = frames_folder / frame["file_name"]
+        target_name = f"frame_{new_index:06d}.jpg"
+        target_path = frames_folder / target_name
+
+        if not source_path.exists():
+            raise FileNotFoundError(f"Missing kept frame image: {source_path}")
+
+        temp_path = frames_folder / f".renumber_{new_index:06d}.tmp"
+        source_path.replace(temp_path)
+        temp_paths.append((temp_path, target_path, frame, target_name, new_index))
+
+    for temp_path, target_path, frame, target_name, new_index in temp_paths:
+        if target_path.exists():
+            raise FileExistsError(f"Could not renumber frame because target exists: {target_path}")
+        temp_path.replace(target_path)
+        if frame["file_name"] != target_name or frame["frame_index"] != new_index:
+            changed_files += 1
+        frame["frame_index"] = new_index
+        frame["file_name"] = target_name
+
+    return changed_files
 
 
 def get_frame_timestamps_ns(frames: list[dict[str, Any]]) -> np.ndarray:
@@ -614,11 +731,18 @@ def create_frames_json(
     return frames_with_pose_json, cleaning_report
 
 
-def main() -> None:
-    sequence_num = ask_sequence_num()
+def process_sequence(sequence_num: int, replace_existing: bool = False) -> None:
     paths = make_paths(sequence_num)
     validate_inputs(paths)
-    replace = prepare_output_choices(paths)
+    replace = (
+        {
+            "frames_folder": True,
+            "frames_json": True,
+            "objects_json": True,
+        }
+        if replace_existing
+        else prepare_output_choices(paths)
+    )
 
     if replace["frames_folder"] and not replace["frames_json"]:
         raise ValueError(
@@ -648,6 +772,31 @@ def main() -> None:
         f"Done. sequence_{sequence_num}: {frames_count} frames, "
         f"{objects_count} objects, {removed} empty frames removed."
     )
+
+
+def available_sequence_numbers() -> list[int]:
+    sequence_numbers = []
+    for path in SEQUENCES_ROOT.glob("sequence_*"):
+        if not path.is_dir():
+            continue
+        suffix = path.name.removeprefix("sequence_")
+        if suffix.isdigit():
+            sequence_numbers.append(int(suffix))
+    return sorted(sequence_numbers)
+
+
+def main() -> None:
+    args = parse_args()
+    if args.all:
+        sequence_numbers = available_sequence_numbers()
+        if not sequence_numbers:
+            raise FileNotFoundError(f"No sequence folders found in {SEQUENCES_ROOT}")
+        for sequence_num in sequence_numbers:
+            process_sequence(sequence_num, replace_existing=args.replace_existing)
+        return
+
+    sequence_num = args.sequence if args.sequence is not None else ask_sequence_num()
+    process_sequence(sequence_num, replace_existing=args.replace_existing)
 
 
 if __name__ == "__main__":

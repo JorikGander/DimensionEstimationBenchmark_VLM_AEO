@@ -1,0 +1,821 @@
+{
+    "sequence_id": "sequence_17",
+    "objects": {
+        "0": {
+            "object_uid": 0,
+            "category": "WallArt",
+            "category_uid": 19,
+            "instance_name": "wall art, framed art, poster, picture frame, wall flag, dartboard, wall clock, mask, calendar",
+            "dimensions": {
+                "width": 0.4438528,
+                "height": 0.65672434,
+                "depth": 0.12
+            },
+            "midpoint": {
+                "x": 1.657379,
+                "y": -1.6991016,
+                "z": 0.43339443
+            }
+        },
+        "2": {
+            "object_uid": 2,
+            "category": "WallArt",
+            "category_uid": 19,
+            "instance_name": "wall art, framed art, poster, picture frame, wall flag, dartboard, wall clock, mask, calendar",
+            "dimensions": {
+                "width": 0.6507997,
+                "height": 0.9148032,
+                "depth": 0.12
+            },
+            "midpoint": {
+                "x": 0.030402295,
+                "y": 1.9430281,
+                "z": 0.224096
+            }
+        },
+        "5": {
+            "object_uid": 5,
+            "category": "Screen",
+            "category_uid": 10,
+            "instance_name": "screen, television, laptop screen (not keyboard), tablet screen, computer monitor, display, not mobile phone screen",
+            "dimensions": {
+                "width": 1.38320326,
+                "height": 0.84791416,
+                "depth": 0.12
+            },
+            "midpoint": {
+                "x": 1.61821,
+                "y": -2.2327528,
+                "z": -0.3942733
+            }
+        },
+        "6": {
+            "object_uid": 6,
+            "category": "WallArt",
+            "category_uid": 19,
+            "instance_name": "wall art, framed art, poster, picture frame, wall flag, dartboard, wall clock, mask, calendar",
+            "dimensions": {
+                "width": 0.49854258,
+                "height": 0.4097653,
+                "depth": 0.11999999
+            },
+            "midpoint": {
+                "x": -1.6515583,
+                "y": -3.3939204,
+                "z": 0.4263923
+            }
+        },
+        "7": {
+            "object_uid": 7,
+            "category": "Storage",
+            "category_uid": 14,
+            "instance_name": "storage, shelf, cabinent, kitchen drawer, dresser, fireplace mantle, bookshelf, shower nook, bbq storage",
+            "dimensions": {
+                "width": 1.09819972,
+                "height": 0.695381,
+                "depth": 0.50172896
+            },
+            "midpoint": {
+                "x": 1.5526074,
+                "y": -2.2269495,
+                "z": -1.1772214
+            }
+        },
+        "8": {
+            "object_uid": 8,
+            "category": "Couch",
+            "category_uid": 7,
+            "instance_name": "couch, sofa, sectional, loveseat, multi seater, with upholstery",
+            "dimensions": {
+                "width": 2.434679,
+                "height": 0.91921544,
+                "depth": 3.6458684
+            },
+            "midpoint": {
+                "x": -0.4674994,
+                "y": -2.9267833,
+                "z": -1.0518196
+            }
+        },
+        "9": {
+            "object_uid": 9,
+            "category": "WallArt",
+            "category_uid": 19,
+            "instance_name": "wall art, framed art, poster, picture frame, wall flag, dartboard, wall clock, mask, calendar",
+            "dimensions": {
+                "width": 1.0023864,
+                "height": 0.3832696,
+                "depth": 0.11999999
+            },
+            "midpoint": {
+                "x": -2.9389107,
+                "y": -0.34794936,
+                "z": 0.45807016
+            }
+        },
+        "10": {
+            "object_uid": 10,
+            "category": "Chair",
+            "category_uid": 8,
+            "instance_name": "chair, desk chair, office chair, seater, beanbag, child's seat, ottoman, no upholstery",
+            "dimensions": {
+                "width": 0.47158008,
+                "height": 0.9084028,
+                "depth": 0.4280532
+            },
+            "midpoint": {
+                "x": -1.5511826,
+                "y": 0.5042065,
+                "z": -1.0538956
+            }
+        },
+        "11": {
+            "object_uid": 11,
+            "category": "WallArt",
+            "category_uid": 19,
+            "instance_name": "wall art, framed art, poster, picture frame, wall flag, dartboard, wall clock, mask, calendar",
+            "dimensions": {
+                "width": 0.3882705,
+                "height": 0.3762303,
+                "depth": 0.12
+            },
+            "midpoint": {
+                "x": 1.2104326,
+                "y": -4.214035,
+                "z": 0.38007727
+            }
+        },
+        "12": {
+            "object_uid": 12,
+            "category": "Door",
+            "category_uid": 5,
+            "instance_name": "door, window frame, door casing",
+            "dimensions": {
+                "width": 0.91305012,
+                "height": 2.5462374,
+                "depth": 0.12
+            },
+            "midpoint": {
+                "x": 1.9856685,
+                "y": -4.019535,
+                "z": -0.2913987
+            }
+        },
+        "13": {
+            "object_uid": 13,
+            "category": "WallArt",
+            "category_uid": 19,
+            "instance_name": "wall art, framed art, poster, picture frame, wall flag, dartboard, wall clock, mask, calendar",
+            "dimensions": {
+                "width": 0.40852988,
+                "height": 0.6590958,
+                "depth": 0.12
+            },
+            "midpoint": {
+                "x": 1.949609,
+                "y": -2.3532465,
+                "z": 0.43169293
+            }
+        },
+        "14": {
+            "object_uid": 14,
+            "category": "Window",
+            "category_uid": 6,
+            "instance_name": "window, window frame, window casing, skylight, not internal opening in wall",
+            "dimensions": {
+                "width": 0.87921184,
+                "height": 1.59427666,
+                "depth": 0.12
+            },
+            "midpoint": {
+                "x": 0.5857234,
+                "y": -4.6046276,
+                "z": 0.183073
+            }
+        },
+        "17": {
+            "object_uid": 17,
+            "category": "Table",
+            "category_uid": 9,
+            "instance_name": "table, coffee table, dining table, side table, without drawers, for putting things on",
+            "dimensions": {
+                "width": 1.1875724,
+                "height": 0.90707946,
+                "depth": 1.29370772
+            },
+            "midpoint": {
+                "x": -1.900311,
+                "y": 0.141907,
+                "z": -1.1145349
+            }
+        },
+        "18": {
+            "object_uid": 18,
+            "category": "Chair",
+            "category_uid": 8,
+            "instance_name": "chair, desk chair, office chair, seater, beanbag, child's seat, ottoman, no upholstery",
+            "dimensions": {
+                "width": 0.49746776,
+                "height": 0.8760478,
+                "depth": 0.42805326
+            },
+            "midpoint": {
+                "x": -1.3469543,
+                "y": 0.07687248,
+                "z": -1.0705062
+            }
+        },
+        "19": {
+            "object_uid": 19,
+            "category": "Chair",
+            "category_uid": 8,
+            "instance_name": "chair, desk chair, office chair, seater, beanbag, child's seat, ottoman, no upholstery",
+            "dimensions": {
+                "width": 0.48269418,
+                "height": 0.86049276,
+                "depth": 0.49056032
+            },
+            "midpoint": {
+                "x": -2.1681113,
+                "y": -0.31260556,
+                "z": -1.0785264
+            }
+        },
+        "20": {
+            "object_uid": 20,
+            "category": "Chair",
+            "category_uid": 8,
+            "instance_name": "chair, desk chair, office chair, seater, beanbag, child's seat, ottoman, no upholstery",
+            "dimensions": {
+                "width": 0.49746704,
+                "height": 0.88127804,
+                "depth": 0.53218334
+            },
+            "midpoint": {
+                "x": -2.432125,
+                "y": 0.13839447,
+                "z": -1.0676672
+            }
+        },
+        "21": {
+            "object_uid": 21,
+            "category": "Storage",
+            "category_uid": 14,
+            "instance_name": "storage, shelf, cabinent, kitchen drawer, dresser, fireplace mantle, bookshelf, shower nook, bbq storage",
+            "dimensions": {
+                "width": 1.627008,
+                "height": 1.10312366,
+                "depth": 0.62906492
+            },
+            "midpoint": {
+                "x": -4.250168,
+                "y": 4.079336,
+                "z": 0.47247922
+            }
+        },
+        "22": {
+            "object_uid": 22,
+            "category": "Bed",
+            "category_uid": 11,
+            "instance_name": "bed",
+            "dimensions": {
+                "width": 1.4639534,
+                "height": 0.84242708,
+                "depth": 2.2933702
+            },
+            "midpoint": {
+                "x": 4.1902103,
+                "y": -1.3422304,
+                "z": -0.99148005
+            }
+        },
+        "23": {
+            "object_uid": 23,
+            "category": "Wall",
+            "category_uid": 3,
+            "instance_name": "wall, interior wall, half wall, pony wall, exterior house wall, no fence",
+            "dimensions": {
+                "width": 2.6435278,
+                "height": 3.0159202,
+                "depth": 0.11999999
+            },
+            "midpoint": {
+                "x": -3.7411182,
+                "y": 4.7001185,
+                "z": 0.003952265
+            }
+        },
+        "24": {
+            "object_uid": 24,
+            "category": "WallArt",
+            "category_uid": 19,
+            "instance_name": "wall art, framed art, poster, picture frame, wall flag, dartboard, wall clock, mask, calendar",
+            "dimensions": {
+                "width": 0.43991262,
+                "height": 0.36317486,
+                "depth": 0.12
+            },
+            "midpoint": {
+                "x": 0.46446854,
+                "y": 0.85851455,
+                "z": 0.5218354
+            }
+        },
+        "25": {
+            "object_uid": 25,
+            "category": "WallArt",
+            "category_uid": 19,
+            "instance_name": "wall art, framed art, poster, picture frame, wall flag, dartboard, wall clock, mask, calendar",
+            "dimensions": {
+                "width": 0.21789586,
+                "height": 0.26031864,
+                "depth": 0.12000002
+            },
+            "midpoint": {
+                "x": -2.5601554,
+                "y": -1.2433943,
+                "z": -0.2516876
+            }
+        },
+        "26": {
+            "object_uid": 26,
+            "category": "Window",
+            "category_uid": 6,
+            "instance_name": "window, window frame, window casing, skylight, not internal opening in wall",
+            "dimensions": {
+                "width": 0.87921184,
+                "height": 1.59429408,
+                "depth": 0.12
+            },
+            "midpoint": {
+                "x": -0.3445101,
+                "y": -4.9941325,
+                "z": 0.18268977
+            }
+        },
+        "27": {
+            "object_uid": 27,
+            "category": "Window",
+            "category_uid": 6,
+            "instance_name": "window, window frame, window casing, skylight, not internal opening in wall",
+            "dimensions": {
+                "width": 0.5091862,
+                "height": 2.023631,
+                "depth": 0.12
+            },
+            "midpoint": {
+                "x": 1.9426748,
+                "y": -3.9926782,
+                "z": -0.19261284
+            }
+        },
+        "28": {
+            "object_uid": 28,
+            "category": "Lamp",
+            "category_uid": 12,
+            "instance_name": "lamp, light, recessed lighting, string lights, chandelier, sconce light, floor lamp",
+            "dimensions": {
+                "width": 1.2508955,
+                "height": 0.44198564,
+                "depth": 1.249517
+            },
+            "midpoint": {
+                "x": 0.025259152,
+                "y": -2.7669156,
+                "z": 0.8877642
+            }
+        },
+        "29": {
+            "object_uid": 29,
+            "category": "Table",
+            "category_uid": 9,
+            "instance_name": "table, coffee table, dining table, side table, without drawers, for putting things on",
+            "dimensions": {
+                "width": 0.50817728,
+                "height": 0.6065777,
+                "depth": 1.2719084
+            },
+            "midpoint": {
+                "x": 1.5961883,
+                "y": -2.2804527,
+                "z": -1.2074442
+            }
+        },
+        "30": {
+            "object_uid": 30,
+            "category": "Lamp",
+            "category_uid": 12,
+            "instance_name": "lamp, light, recessed lighting, string lights, chandelier, sconce light, floor lamp",
+            "dimensions": {
+                "width": 0.42004856,
+                "height": 0.20948122,
+                "depth": 0.46079716
+            },
+            "midpoint": {
+                "x": -0.7323824,
+                "y": -0.7327428,
+                "z": 1.0073202
+            }
+        },
+        "31": {
+            "object_uid": 31,
+            "category": "Lamp",
+            "category_uid": 12,
+            "instance_name": "lamp, light, recessed lighting, string lights, chandelier, sconce light, floor lamp",
+            "dimensions": {
+                "width": 0.42004862,
+                "height": 1.05809772,
+                "depth": 0.46079716
+            },
+            "midpoint": {
+                "x": -1.4954158,
+                "y": 1.3692169,
+                "z": 0.5809916
+            }
+        },
+        "32": {
+            "object_uid": 32,
+            "category": "Lamp",
+            "category_uid": 12,
+            "instance_name": "lamp, light, recessed lighting, string lights, chandelier, sconce light, floor lamp",
+            "dimensions": {
+                "width": 0.42004856,
+                "height": 1.0580974,
+                "depth": 0.46079708
+            },
+            "midpoint": {
+                "x": -2.034827,
+                "y": 1.1911404,
+                "z": 0.58081496
+            }
+        },
+        "33": {
+            "object_uid": 33,
+            "category": "Lamp",
+            "category_uid": 12,
+            "instance_name": "lamp, light, recessed lighting, string lights, chandelier, sconce light, floor lamp",
+            "dimensions": {
+                "width": 0.42004856,
+                "height": 1.0580974,
+                "depth": 0.46079708
+            },
+            "midpoint": {
+                "x": -2.54171,
+                "y": 0.9556534,
+                "z": 0.5805832
+            }
+        },
+        "34": {
+            "object_uid": 34,
+            "category": "Wall",
+            "category_uid": 3,
+            "instance_name": "wall, interior wall, half wall, pony wall, exterior house wall, no fence",
+            "dimensions": {
+                "width": 1.3530944,
+                "height": 3.015929,
+                "depth": 0.12
+            },
+            "midpoint": {
+                "x": -3.3305302,
+                "y": 8.68123,
+                "z": 0.0076816976
+            }
+        },
+        "35": {
+            "object_uid": 35,
+            "category": "Sink",
+            "category_uid": 27,
+            "instance_name": "sink, sink bowl, basin, vessel sink, no pipes, no faucet",
+            "dimensions": {
+                "width": 0.61434806,
+                "height": 0.27608708,
+                "depth": 0.828607
+            },
+            "midpoint": {
+                "x": -2.7571611,
+                "y": 2.3318484,
+                "z": -0.74417055
+            }
+        },
+        "36": {
+            "object_uid": 36,
+            "category": "Door",
+            "category_uid": 5,
+            "instance_name": "door, window frame, door casing",
+            "dimensions": {
+                "width": 0.8962002,
+                "height": 2.5115334,
+                "depth": 0.120000072
+            },
+            "midpoint": {
+                "x": -3.3723435,
+                "y": 8.664462,
+                "z": -0.29663086
+            }
+        },
+        "37": {
+            "object_uid": 37,
+            "category": "Wall",
+            "category_uid": 3,
+            "instance_name": "wall, interior wall, half wall, pony wall, exterior house wall, no fence",
+            "dimensions": {
+                "width": 3.9390772,
+                "height": 3.0210472,
+                "depth": 0.12000002
+            },
+            "midpoint": {
+                "x": 0.767915,
+                "y": -4.5286117,
+                "z": -0.0023857355
+            }
+        },
+        "38": {
+            "object_uid": 38,
+            "category": "Wall",
+            "category_uid": 3,
+            "instance_name": "wall, interior wall, half wall, pony wall, exterior house wall, no fence",
+            "dimensions": {
+                "width": 13.8883886,
+                "height": 3.015874,
+                "depth": 0.12000002
+            },
+            "midpoint": {
+                "x": -0.11514568,
+                "y": 2.5633514,
+                "z": 0.001845099
+            }
+        },
+        "39": {
+            "object_uid": 39,
+            "category": "Wall",
+            "category_uid": 3,
+            "instance_name": "wall, interior wall, half wall, pony wall, exterior house wall, no fence",
+            "dimensions": {
+                "width": 10.3611354,
+                "height": 3.0021324,
+                "depth": 0.11999999
+            },
+            "midpoint": {
+                "x": -2.9849896,
+                "y": -0.54669297,
+                "z": -0.008048038
+            }
+        },
+        "40": {
+            "object_uid": 40,
+            "category": "Door",
+            "category_uid": 5,
+            "instance_name": "door, window frame, door casing",
+            "dimensions": {
+                "width": 0.91304832,
+                "height": 2.2542998,
+                "depth": 0.12
+            },
+            "midpoint": {
+                "x": 1.3121033,
+                "y": -0.8640501,
+                "z": -0.4343461
+            }
+        },
+        "41": {
+            "object_uid": 41,
+            "category": "Screen",
+            "category_uid": 10,
+            "instance_name": "screen, television, laptop screen (not keyboard), tablet screen, computer monitor, display, not mobile phone screen",
+            "dimensions": {
+                "width": 0.38757894,
+                "height": 0.23740674,
+                "depth": 0.12
+            },
+            "midpoint": {
+                "x": -1.7659492,
+                "y": -0.28498483,
+                "z": -0.550542
+            }
+        },
+        "42": {
+            "object_uid": 42,
+            "category": "Storage",
+            "category_uid": 14,
+            "instance_name": "storage, shelf, cabinent, kitchen drawer, dresser, fireplace mantle, bookshelf, shower nook, bbq storage",
+            "dimensions": {
+                "width": 1.6270078,
+                "height": 0.93083786,
+                "depth": 0.82860672
+            },
+            "midpoint": {
+                "x": -4.21017,
+                "y": 3.9235613,
+                "z": -1.0952011
+            }
+        },
+        "43": {
+            "object_uid": 43,
+            "category": "Storage",
+            "category_uid": 14,
+            "instance_name": "storage, shelf, cabinent, kitchen drawer, dresser, fireplace mantle, bookshelf, shower nook, bbq storage",
+            "dimensions": {
+                "width": 2.1083302,
+                "height": 0.93040776,
+                "depth": 0.82860696
+            },
+            "midpoint": {
+                "x": -3.9989219,
+                "y": 2.4501967,
+                "z": -1.0965387
+            }
+        },
+        "44": {
+            "object_uid": 44,
+            "category": "Storage",
+            "category_uid": 14,
+            "instance_name": "storage, shelf, cabinent, kitchen drawer, dresser, fireplace mantle, bookshelf, shower nook, bbq storage",
+            "dimensions": {
+                "width": 1.89595092,
+                "height": 0.93534624,
+                "depth": 0.82860744
+            },
+            "midpoint": {
+                "x": -2.5779908,
+                "y": 2.3099062,
+                "z": -1.0945376
+            }
+        },
+        "45": {
+            "object_uid": 45,
+            "category": "Door",
+            "category_uid": 5,
+            "instance_name": "door, window frame, door casing",
+            "dimensions": {
+                "width": 1.470266,
+                "height": 2.2543,
+                "depth": 0.12
+            },
+            "midpoint": {
+                "x": 0.7009835,
+                "y": 0.6038258,
+                "z": -0.43293235
+            }
+        },
+        "46": {
+            "object_uid": 46,
+            "category": "Door",
+            "category_uid": 5,
+            "instance_name": "door, window frame, door casing",
+            "dimensions": {
+                "width": 1.05258572,
+                "height": 2.2543,
+                "depth": 0.12
+            },
+            "midpoint": {
+                "x": -1.0732358,
+                "y": 4.8646197,
+                "z": -0.42886993
+            }
+        },
+        "47": {
+            "object_uid": 47,
+            "category": "Door",
+            "category_uid": 5,
+            "instance_name": "door, window frame, door casing",
+            "dimensions": {
+                "width": 1.05258572,
+                "height": 2.2543,
+                "depth": 0.12
+            },
+            "midpoint": {
+                "x": -0.59091944,
+                "y": 3.7063355,
+                "z": -0.42997426
+            }
+        },
+        "48": {
+            "object_uid": 48,
+            "category": "Storage",
+            "category_uid": 14,
+            "instance_name": "storage, shelf, cabinent, kitchen drawer, dresser, fireplace mantle, bookshelf, shower nook, bbq storage",
+            "dimensions": {
+                "width": 2.2097424,
+                "height": 1.18683374,
+                "depth": 0.37231662
+            },
+            "midpoint": {
+                "x": -4.185115,
+                "y": 2.5574534,
+                "z": 0.5131806
+            }
+        },
+        "49": {
+            "object_uid": 49,
+            "category": "Refrigerator",
+            "category_uid": 17,
+            "instance_name": "refrigerator, fridge, mini-fridge, freezer, ice box, wine fridge",
+            "dimensions": {
+                "width": 1.040348,
+                "height": 2.478409,
+                "depth": 0.62906492
+            },
+            "midpoint": {
+                "x": -2.9227664,
+                "y": 4.58912,
+                "z": -0.31322396
+            }
+        },
+        "50": {
+            "object_uid": 50,
+            "category": "Wall",
+            "category_uid": 3,
+            "instance_name": "wall, interior wall, half wall, pony wall, exterior house wall, no fence",
+            "dimensions": {
+                "width": 3.6245356,
+                "height": 3.0159256,
+                "depth": 0.120000012
+            },
+            "midpoint": {
+                "x": -3.2384934,
+                "y": 6.8210926,
+                "z": 0.0059106126
+            }
+        },
+        "51": {
+            "object_uid": 51,
+            "category": "Floor",
+            "category_uid": 2,
+            "instance_name": "floor",
+            "dimensions": {
+                "width": 7.794417,
+                "height": 0.119999812,
+                "depth": 13.89616
+            },
+            "midpoint": {
+                "x": -0.22957045,
+                "y": 2.4788117,
+                "z": -1.5668553
+            }
+        },
+        "52": {
+            "object_uid": 52,
+            "category": "Wall",
+            "category_uid": 3,
+            "instance_name": "wall, interior wall, half wall, pony wall, exterior house wall, no fence",
+            "dimensions": {
+                "width": 3.8101054,
+                "height": 3.0210474,
+                "depth": 0.11999998
+            },
+            "midpoint": {
+                "x": 4.232227,
+                "y": -3.077205,
+                "z": -0.0009579398
+            }
+        },
+        "55": {
+            "object_uid": 55,
+            "category": "Wall",
+            "category_uid": 3,
+            "instance_name": "wall, interior wall, half wall, pony wall, exterior house wall, no fence",
+            "dimensions": {
+                "width": 3.5025584,
+                "height": 3.0210454,
+                "depth": 0.119999968
+            },
+            "midpoint": {
+                "x": 5.2803726,
+                "y": -0.8023445,
+                "z": 0.0012355633
+            }
+        },
+        "56": {
+            "object_uid": 56,
+            "category": "Table",
+            "category_uid": 9,
+            "instance_name": "table, coffee table, dining table, side table, without drawers, for putting things on",
+            "dimensions": {
+                "width": 0.5269458,
+                "height": 0.6684581,
+                "depth": 0.45643506
+            },
+            "midpoint": {
+                "x": 4.533134,
+                "y": 0.0724863,
+                "z": -1.1726327
+            }
+        },
+        "57": {
+            "object_uid": 57,
+            "category": "Lamp",
+            "category_uid": 12,
+            "instance_name": "lamp, light, recessed lighting, string lights, chandelier, sconce light, floor lamp",
+            "dimensions": {
+                "width": 0.3995483,
+                "height": 0.40104866,
+                "depth": 0.35710192
+            },
+            "midpoint": {
+                "x": 4.5969014,
+                "y": 0.037085216,
+                "z": -0.6365915
+            }
+        }
+    }
+}

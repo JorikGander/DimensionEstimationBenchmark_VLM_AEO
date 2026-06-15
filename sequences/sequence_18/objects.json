@@ -1,0 +1,213 @@
+{
+    "sequence_id": "sequence_18",
+    "objects": {
+        "3": {
+            "object_uid": 3,
+            "category": "Bed",
+            "category_uid": 11,
+            "instance_name": "bed",
+            "dimensions": {
+                "width": 1.0984414,
+                "height": 1.3219576,
+                "depth": 2.0031522
+            },
+            "midpoint": {
+                "x": -0.5411281,
+                "y": -1.4838651,
+                "z": -0.78672826
+            }
+        },
+        "7": {
+            "object_uid": 7,
+            "category": "Storage",
+            "category_uid": 14,
+            "instance_name": "storage, shelf, cabinent, kitchen drawer, dresser, fireplace mantle, bookshelf, shower nook, bbq storage",
+            "dimensions": {
+                "width": 0.74794828,
+                "height": 1.04995632,
+                "depth": 1.0563699
+            },
+            "midpoint": {
+                "x": -1.0312508,
+                "y": -0.124474496,
+                "z": -0.92155284
+            }
+        },
+        "8": {
+            "object_uid": 8,
+            "category": "Bed",
+            "category_uid": 11,
+            "instance_name": "bed",
+            "dimensions": {
+                "width": 1.09844828,
+                "height": 1.3497756,
+                "depth": 2.0031648
+            },
+            "midpoint": {
+                "x": -0.15877204,
+                "y": 0.8966798,
+                "z": -0.77146333
+            }
+        },
+        "9": {
+            "object_uid": 9,
+            "category": "Lamp",
+            "category_uid": 12,
+            "instance_name": "lamp, light, recessed lighting, string lights, chandelier, sconce light, floor lamp",
+            "dimensions": {
+                "width": 1.1338085,
+                "height": 0.37065346,
+                "depth": 0.99201316
+            },
+            "midpoint": {
+                "x": 0.60652286,
+                "y": -0.52865607,
+                "z": 0.6998804
+            }
+        },
+        "10": {
+            "object_uid": 10,
+            "category": "Window",
+            "category_uid": 6,
+            "instance_name": "window, window frame, window casing, skylight, not internal opening in wall",
+            "dimensions": {
+                "width": 0.8810435,
+                "height": 1.4898314,
+                "depth": 0.12
+            },
+            "midpoint": {
+                "x": 1.6589648,
+                "y": -2.6432526,
+                "z": -0.18625273
+            }
+        },
+        "11": {
+            "object_uid": 11,
+            "category": "Window",
+            "category_uid": 6,
+            "instance_name": "window, window frame, window casing, skylight, not internal opening in wall",
+            "dimensions": {
+                "width": 0.8810435,
+                "height": 1.4898314,
+                "depth": 0.12
+            },
+            "midpoint": {
+                "x": -1.1451281,
+                "y": -2.1680865,
+                "z": -0.18435466
+            }
+        },
+        "12": {
+            "object_uid": 12,
+            "category": "Bed",
+            "category_uid": 11,
+            "instance_name": "bed",
+            "dimensions": {
+                "width": 0.39208468,
+                "height": 1.555709,
+                "depth": 2.0722994
+            },
+            "midpoint": {
+                "x": 1.5412602,
+                "y": -1.3234009,
+                "z": -0.7586826
+            }
+        },
+        "13": {
+            "object_uid": 13,
+            "category": "Wall",
+            "category_uid": 3,
+            "instance_name": "wall, interior wall, half wall, pony wall, exterior house wall, no fence",
+            "dimensions": {
+                "width": 4.6374926,
+                "height": 2.4404904,
+                "depth": 0.12
+            },
+            "midpoint": {
+                "x": 0.34145743,
+                "y": -2.419972,
+                "z": -0.22631621
+            }
+        },
+        "14": {
+            "object_uid": 14,
+            "category": "Wall",
+            "category_uid": 3,
+            "instance_name": "wall, interior wall, half wall, pony wall, exterior house wall, no fence",
+            "dimensions": {
+                "width": 4.0315648,
+                "height": 2.440491,
+                "depth": 0.120000028
+            },
+            "midpoint": {
+                "x": 2.9130082,
+                "y": -0.8721541,
+                "z": -0.22666578
+            }
+        },
+        "15": {
+            "object_uid": 15,
+            "category": "Wall",
+            "category_uid": 3,
+            "instance_name": "wall, interior wall, half wall, pony wall, exterior house wall, no fence",
+            "dimensions": {
+                "width": 4.0716972,
+                "height": 2.4404898,
+                "depth": 0.120000004
+            },
+            "midpoint": {
+                "x": -1.563943,
+                "y": -0.09309673,
+                "z": -0.2236677
+            }
+        },
+        "16": {
+            "object_uid": 16,
+            "category": "Wall",
+            "category_uid": 3,
+            "instance_name": "wall, interior wall, half wall, pony wall, exterior house wall, no fence",
+            "dimensions": {
+                "width": 4.6910552,
+                "height": 2.4404898,
+                "depth": 0.12
+            },
+            "midpoint": {
+                "x": 1.0076075,
+                "y": 1.4547212,
+                "z": -0.22414026
+            }
+        },
+        "17": {
+            "object_uid": 17,
+            "category": "Door",
+            "category_uid": 5,
+            "instance_name": "door, window frame, door casing",
+            "dimensions": {
+                "width": 0.88104194,
+                "height": 2.1361274,
+                "depth": 0.12
+            },
+            "midpoint": {
+                "x": 2.6582205,
+                "y": -2.2951462,
+                "z": -0.3962884
+            }
+        },
+        "18": {
+            "object_uid": 18,
+            "category": "Floor",
+            "category_uid": 2,
+            "instance_name": "floor",
+            "dimensions": {
+                "width": 4.686977,
+                "height": 0.11999876,
+                "depth": 4.0670232
+            },
+            "midpoint": {
+                "x": 0.6696073,
+                "y": -0.4789143,
+                "z": -1.5077246
+            }
+        }
+    }
+}
